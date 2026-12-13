@@ -5,7 +5,8 @@ const APP_SCRIPTS = [
   'filter-controls.js',
   'pearce-bibliography.js',
   'library-reader-hotfix.js',
-  'grouped-loads-test.js'
+  'grouped-loads-test.js',
+  'archive-reading.js'
 ];
 
 const existingSite = {
@@ -17,7 +18,7 @@ const existingSite = {
     const transformed = new HTMLRewriter()
       .on('head', {
         element(element) {
-          element.append('<link rel="stylesheet" href="/archive.css">', {html:true});
+          element.append('<link rel="stylesheet" href="/archive.css?v=2">', {html:true});
         }
       })
       .on('body', {

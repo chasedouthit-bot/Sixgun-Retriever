@@ -221,3 +221,140 @@
     main .screen.active {animation:none}
   }
 }
+/* Hierarchy for lists and reading views. */
+@media screen {
+  :root {
+    --measure:1024px;
+    --muted-rule:rgb(219 233 224 / .12);
+    --row-inset:clamp(15px,2.2vw,26px);
+  }
+  main .filter-controls {
+    gap:0;border-radius:10px;background:var(--bg2);padding:6px;
+    margin-bottom:16px
+  }
+  main .filter-toggle {
+    border:0;border-radius:6px;padding:10px 15px;gap:10px;position:relative;
+    min-height:48px
+  }
+  main .filter-toggle:not(:first-child)::before {
+    content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--muted-rule)
+  }
+  main .filter-toggle-label {font-size:.8125rem;color:var(--ink-dim);font-weight:400}
+  main .filter-toggle-value {font-size:.9375rem;color:var(--ink);font-weight:500;margin-top:4px}
+  main .filter-toggle.open {background:var(--bg3);box-shadow:inset 0 -2px var(--brass)}
+  main .filter-toggle:focus-visible {outline-offset:-2px}
+  main .eyebrow {font-weight:500;letter-spacing:.07em;color:var(--ink-faint);margin-block:22px 14px}
+  main .eyebrow:after {background:var(--muted-rule)}
+  main .gl-group {border:0;background:none;border-radius:0;margin-block:16px 36px;overflow:visible}
+  main .gl-group-head {
+    background:none;border:0;padding:8px 3px 17px;gap:16px;
+    color:var(--ink);align-items:center
+  }
+  main .gl-group-copy>span:first-child {font-weight:500;letter-spacing:.07em;color:var(--brass);margin:0 0 6px}
+  main .gl-group-copy strong {
+    font:600 clamp(1.35rem,2.55vw,1.75rem)/1.25 var(--serif-display);
+    letter-spacing:-.015em;overflow-wrap:anywhere
+  }
+  main .gl-group-copy small {margin-top:6px;line-height:1.5}
+  main .gl-group-chevron,main .gl-expand-toggle {color:var(--ink-dim)}
+  main .gl-group.collapsed {margin-bottom:22px;border-bottom:1px solid var(--muted-rule)}
+  main .gl-children {
+    background:var(--bg2);border-radius:10px;padding:0;gap:0;
+    grid-template-columns:minmax(0,1fr)
+  }
+  main .gl-children .card:nth-child(2n):before {content:none}
+  main .gl-children .card {
+    border:0;margin:0 var(--row-inset);padding:0 0 12px;min-width:0
+  }
+  main .gl-children .card + .card {border-top:1px solid var(--muted-rule)}
+  main .gl-children .card.open {border-color:var(--line)}
+  main .gl-children .card>.sr-pick {right:0;top:18px}
+  main .gl-status {top:20px;right:42px;line-height:1.3}
+  main .gl-children .keeper {font-weight:500;border-color:transparent}
+  main .gl-children .keeper.draft,main .gl-children .gl-status.none {background:var(--bg3);color:var(--ink-dim)}
+  main .gl-children .gl-load-open {padding:20px 0 10px}
+  main .gl-row-meta {color:var(--ink-faint);padding-right:0;margin-top:7px}
+  main .gl-metrics {margin:18px 0 0;gap:8px}
+  main .gl-metric,main .stat {text-align:left}
+  main .gl-metric b,main .stat .v {font-weight:550;font-size:clamp(.91rem,4vw,1.0625rem)}
+  main .gl-metric small,main .stat .l {margin-top:3px;font-weight:400;letter-spacing:0;color:var(--ink-faint)}
+  main .gl-quickline {padding:0 52px 0 0;display:flex;min-height:44px;gap:10px;line-height:1.5}
+  main .gl-card-footer {display:block;position:relative;padding:0}
+  main .gl-card-footer:has(>.gl-note,>.archive-note) {padding:7px 0 4px}
+  main .gl-expand-toggle {position:absolute;right:0;top:-44px;width:44px;height:44px}
+  main .gl-note {overflow-wrap:anywhere;max-width:68ch;line-height:1.6}
+  main .archive-note {min-width:0}
+  main .archive-note button[hidden] {display:none}
+  main .archive-note.is-short .gl-note {
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+  }
+  main .archive-note button,main #archive-summaries {
+    background:none;border:0;font:500 .875rem/1.3 var(--interface);
+    padding:9px 0;min-height:40px;color:var(--brass);cursor:pointer
+  }
+  main .gl-children .card>.detail {margin-inline:0}
+  main .spec-row {border-bottom-color:var(--muted-rule)}
+  main .spec-row .sv {font-weight:500}
+  @media(min-width:850px) {
+    main .gl-children .gl-load-open {
+      display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.35fr);
+      column-gap:22px;align-items:center;padding:24px 154px 12px 0
+    }
+    main .gl-row-head,main .gl-row-meta {grid-column:1;padding-right:0}
+    main .gl-metrics {grid-column:2;grid-row:1/3;margin:0;gap:14px}
+    main .gl-children .card>.sr-pick {top:26px}
+    main .gl-status {top:28px}
+    main .gl-children .card {padding-bottom:16px}
+  }
+  @media(max-width:620px) {
+    main .filter-controls {padding:4px}
+    main .filter-toggle {padding:9px 11px;min-height:49px;gap:5px}
+    main .filter-toggle:nth-child(odd)::before {content:none}
+    main .filter-toggle:nth-child(n+3) {border-top:1px solid var(--muted-rule);border-radius:0}
+    main .filter-toggle-label {font-size:.8125rem}
+    main .filter-toggle-value {font-size:.875rem;margin-top:2px}
+    main .gl-group {margin-bottom:25px}
+    main .gl-group-head {padding-bottom:14px}
+    main .gl-row-head {padding-right:132px;min-height:25px}
+    main .gl-metrics {gap:5px}
+  }
+
+  /* Library titles and authors lead. Summaries remain available in place. */
+  main .lib-masthead {text-align:left;padding:8px 0 20px}
+  main .lib-masthead .lib-kick,main .lib-masthead .lib-rule {display:none}
+  main .lib-masthead .lib-tagline {padding:0;margin-top:9px;font:400 .94rem/1.5 var(--interface);color:var(--ink-faint)}
+  main .sr-library-mode-nav {border:0;margin:0 0 14px}
+  main .lib-nav {margin-bottom:20px}
+  main .library-search-wrap {border-radius:8px;background:var(--bg2);border-color:transparent}
+  main .library-search-wrap:focus-within {border-color:var(--brass)}
+  main .library-search-wrap input {font:400 1rem/1.4 var(--interface)}
+  main .library-tag-strip {gap:4px}
+  main .library-tag {border:0;background:transparent;padding:10px 12px;font:500 .875rem/1.25 var(--interface);border-radius:6px}
+  main .library-tag.on {background:var(--bg3);color:var(--brass)}
+  main #libraryShowing {margin:18px 0 0;font-weight:400;line-height:1.5}
+  main #libraryShowing b {color:var(--ink);font-weight:500}
+  main #archive-summaries {margin:0 0 6px;display:none}
+  main #archive-summaries:has(+ #libraryResults:not([style*="display: none"]) .article-card-summary:not(:empty)) {display:block}
+  #libraryResults.summary-list .article-card-summary {display:none}
+  #libraryResults.summary-list-expanded .article-card-summary {display:block}
+  main #libraryResults {margin-top:10px}
+  main #libraryResults :is(.article-card,.fragment-card) {
+    background:none;border:0;border-top:1px solid var(--muted-rule);
+    border-radius:0;padding:clamp(22px,3vw,34px) 0;margin:0;box-shadow:none
+  }
+  main #libraryResults .article-card-title {font-size:clamp(1.25rem,2.35vw,1.65rem);max-width:52ch;text-wrap:pretty;line-height:1.3}
+  main #libraryResults .article-card-byline {margin-top:8px;color:var(--ink-dim);font:400 .875rem/1.55 var(--interface)}
+  main #libraryResults .article-card-summary {max-width:69ch;line-height:1.65;margin-top:12px;color:var(--ink-dim)}
+  main #libraryResults .article-card-tags {gap:5px 12px;margin-top:10px}
+  main #libraryResults .article-card-tags span {background:none;padding:0;font-size:.8125rem;color:var(--ink-faint)}
+  main #libraryResults .library-kind,main #libraryResults .article-card-kicker {letter-spacing:.08em;font-weight:500;font-size:.75rem}
+  main #libraryResults .fragment-body {max-width:70ch}
+  main .catalog-row {border-color:var(--cat-line)}
+  main .catalog-copy .catalog-name {line-height:1.3}
+  main .catalog-copy .catalog-notes {font:400 .875rem/1.55 var(--interface);max-width:64ch;margin-top:8px}
+  @media(hover:hover) {
+    main .filter-toggle:hover {background:var(--bg3)}
+    main .archive-note button:hover,main #archive-summaries:hover {text-decoration:underline;text-underline-offset:4px}
+    main #libraryResults .article-card:hover .article-card-title {color:var(--brass)}
+  }
+}
