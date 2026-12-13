@@ -15,6 +15,11 @@ const existingSite = {
     if (!type.includes('text/html')) return response;
 
     const transformed = new HTMLRewriter()
+      .on('head', {
+        element(element) {
+          element.append('<link rel="stylesheet" href="/archive.css">', {html:true});
+        }
+      })
       .on('body', {
         element(element) {
           element.append(APP_SCRIPTS.map(file=>`<script src="/${file}?v=${RELEASE_VERSION}"></script>`).join(''), { html: true });
@@ -64,8 +69,34 @@ function safeReturn(value, origin) {
 }
 
 function loginPage(returnTo, message = '', status = 401) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#1a1613"><title>Sixgun Retriever · Private</title><style>
-  *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#1a1613;color:#f4efe6;font-family:Georgia,serif}main{width:100%;max-width:390px;border:1px solid #3a3229;border-radius:14px;padding:32px;background:#231e19}small{color:#c79a4b;letter-spacing:.16em;text-transform:uppercase}h1{font-size:29px;font-weight:normal;margin:14px 0}p{color:#b8ad9c;line-height:1.6}label{display:block;margin:24px 0 8px}input,button{width:100%;padding:14px;border:1px solid #584932;border-radius:7px;font-size:16px}input{background:#1a1613;color:#f4efe6}button{margin-top:14px;background:#c79a4b;color:#1a1613;cursor:pointer;font-weight:bold}.error{color:#efac9b}input:focus-visible,button:focus-visible{outline:2px solid #c79a4b;outline-offset:3px}
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#111918"><title>Sixgun Retriever · Private</title><style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100svh;display:grid;place-items:center;
+    padding:clamp(16px,5vw,40px);color:#1b2b25;
+    background:radial-gradient(ellipse at 40% 30%,#213832,#12201e 54%,#0e1816);
+    font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+  }
+  main{
+    width:min(100%,420px);padding:clamp(26px,6vw,46px) clamp(22px,6vw,42px);
+    background:#f7f2e8;border-radius:12px;text-align:center;
+    box-shadow:0 20px 60px #05100c42
+  }
+  small{
+    display:flex;gap:13px;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:650;letter-spacing:.17em;color:#795830;text-transform:uppercase
+  }
+  small::before,small::after{content:"";height:1px;max-width:44px;flex:1;background:#bca47e}
+  h1{font:normal clamp(1.82rem,7vw,2.4rem)/1.12 Georgia,serif;letter-spacing:-.045em;margin:22px 0 10px}
+  p{margin:0;color:#555f58;text-wrap:balance}
+  form{margin-top:30px;text-align:left}
+  label{display:block;margin-bottom:7px;font-size:.8125rem;font-weight:600;letter-spacing:.06em}
+  input,button{display:block;width:100%;padding:14px;border:1px solid #b2b5a8;border-radius:6px;font:inherit}
+  input{background:#fffdf9;color:#162923;font-size:1.375rem;letter-spacing:.45em;text-indent:.45em;text-align:center}
+  button{margin-top:18px;background:#203c33;color:#fffdf6;cursor:pointer;font-weight:600;border-color:transparent}
+  button:hover{background:#2c5246}
+  .error{margin-top:16px;color:#9b3027}
+  input:focus-visible,button:focus-visible{outline:2px solid #98723e;outline-offset:3px}
   </style></head><body><main><small>Sixgun Retriever</small><h1>A private workspace.</h1><p>Enter your six-digit PIN to continue.</p>${message ? `<p class="error" role="alert">${escapeHtml(message)}</p>` : ''}<form action="/__private/login" method="post"><input type="hidden" name="returnTo" value="${escapeHtml(returnTo)}"><label for="password">PIN</label><input id="password" name="password" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus><button type="submit">Enter</button></form></main></body></html>`;
   return reply(html, status, {'Content-Type':'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'X-Frame-Options':'DENY'});
 }
